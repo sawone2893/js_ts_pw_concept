@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 JavaScript String Exercises</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        p.subtitle {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 15px;
+            color: white;
+        }
+
+        .level-1 { background-color: #10b981; } /* Green */
+        .level-2 { background-color: #f59e0b; } /* Orange */
+        .level-3 { background-color: #ef4444; } /* Red */
+        .level-4 { background-color: #7c3aed; } /* Purple */
+
+        h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .focus-text {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .exercise-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .exercise-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .exercise-item {
+            padding: 10px 15px;
+            border-radius: 6px;
+            background-color: #f1f5f9;
+            transition: transform 0.2s, background-color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .exercise-item:hover {
+            transform: translateX(5px);
+            background-color: #e2e8f0;
+        }
+
+        .exercise-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .practice-box {
+            background-color: #1e293b;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>100 JavaScript String Exercises</h1>
+        <p class="subtitle">Master string manipulation from Basic to Expert level</p>
+    </header>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="badge level-1">Basic</span>
+            <h2>Syntax & Built-in Methods</h2>
+        </div>
+        <p class="focus-text">Focus: Familiarity with length, toUpperCase, toLowerCase, trim, charAt, concat, and simple concatenation.</p>
+        <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-number">1.</span> String Length: Return the length of a string.</li>
+            <li class="exercise-item"><span class="exercise-number">2.</span> To Uppercase: Convert string to uppercase.</li>
+            <li class="exercise-item"><span class="exercise-number">3.</span> To Lowercase: Convert string to lowercase.</li>
+            <li class="exercise-item"><span class="exercise-number">4.</span> First Character: Return the first char.</li>
+            <li class="exercise-item"><span class="exercise-number">5.</span> Last Character: Return the last char.</li>
+            <li class="exercise-item"><span class="exercise-number">6.</span> Char at Index: Return char at index n.</li>
+            <li class="exercise-item"><span class="exercise-number">7.</span> Concatenation: Join using + operator.</li>
+            <li class="exercise-item"><span class="exercise-number">8.</span> Interpolation: Join using template literals.</li>
+            <li class="exercise-item"><span class="exercise-number">9.</span> Trim Whitespace: Remove space from both ends.</li>
+            <li class="exercise-item"><span class="exercise-number">10.</span> Trim Start: Remove space from start.</li>
+            <li class="exercise-item"><span class="exercise-number">11.</span> Trim End: Remove space from end.</li>
+            <li class="exercise-item"><span class="exercise-number">12.</span> Repeat String: Repeat string n times.</li>
+            <li class="exercise-item"><span class="exercise-number">13.</span> Replace Substring: Replace first occurrence.</li>
+            <li class="exercise-item"><span class="exercise-number">14.</span> Replace All: Replace all occurrences.</li>
+            <li class="exercise-item"><span class="exercise-number">15.</span> Check Contains: Check if string includes word.</li>
+            <li class="exercise-item"><span class="exercise-number">16.</span> Check Start: Check if starts with word.</li>
+            <li class="exercise-item"><span class="exercise-number">17.</span> Check End: Check if ends with word.</li>
+            <li class="exercise-item"><span class="exercise-number">18.</span> Index Of: Find index of first char occurrence.</li>
+            <li class="exercise-item"><span class="exercise-number">19.</span> Last Index Of: Find index of last occurrence.</li>
+            <li class="exercise-item"><span class="exercise-number">20.</span> Slice String: Extract part from index A to B.</li>
+            <li class="exercise-item"><span class="exercise-number">21.</span> Substring: Extract part using .substring().</li>
+            <li class="exercise-item"><span class="exercise-number">22.</span> Split to Array: Split sentence into words.</li>
+            <li class="exercise-item"><span class="exercise-number">23.</span> Split by Char: Split string by delimiter.</li>
+            <li class="exercise-item"><span class="exercise-number">24.</span> Type Check: Check if variable is string.</li>
+            <li class="exercise-item"><span class="exercise-number">25.</span> Empty Check: Check if empty or whitespace.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="badge level-2">Intermediate</span>
+            <h2>Logic & Loops</h2>
+        </div>
+        <p class="focus-text">Focus: Loops, array manipulation with strings, and basic logic.</p>
+        <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-number">26.</span> Reverse String: Reverse "hello" to "olleh".</li>
+            <li class="exercise-item"><span class="exercise-number">27.</span> Palindrome Check: Reads same forward/back.</li>
+            <li class="exercise-item"><span class="exercise-number">28.</span> Count Vowels: Count a, e, i, o, u.</li>
+            <li class="exercise-item"><span class="exercise-number">29.</span> Count Consonants: Count non-vowels.</li>
+            <li class="exercise-item"><span class="exercise-number">30.</span> Capitalize First: Capitalize first letter.</li>
+            <li class="exercise-item"><span class="exercise-number">31.</span> Title Case: Capitalize every word.</li>
+            <li class="exercise-item"><span class="exercise-number">32.</span> Swap Case: Swap upper to lower & vice versa.</li>
+            <li class="exercise-item"><span class="exercise-number">33.</span> Remove Numbers: Strip digits from string.</li>
+            <li class="exercise-item"><span class="exercise-number">34.</span> Remove Symbols: Strip non-alphanumeric.</li>
+            <li class="exercise-item"><span class="exercise-number">35.</span> Truncate String: Cut off and add "...".</li>
+            <li class="exercise-item"><span class="exercise-number">36.</span> Mask Credit Card: Show only last 4 digits.</li>
+            <li class="exercise-item"><span class="exercise-number">37.</span> Extract Initials: "John Doe" -> "J.D.".</li>
+            <li class="exercise-item"><span class="exercise-number">38.</span> Word Count: Count words in sentence.</li>
+            <li class="exercise-item"><span class="exercise-number">39.</span> Snake to Camel: snake_case to camelCase.</li>
+            <li class="exercise-item"><span class="exercise-number">40.</span> Camel to Snake: camelCase to snake_case.</li>
+            <li class="exercise-item"><span class="exercise-number">41.</span> Kebab to Snake: kebab-case to snake_case.</li>
+            <li class="exercise-item"><span class="exercise-number">42.</span> Remove Duplicates: Remove duplicate chars.</li>
+            <li class="exercise-item"><span class="exercise-number">43.</span> Find Longest Word: Return longest word.</li>
+            <li class="exercise-item"><span class="exercise-number">44.</span> Find Shortest Word: Return shortest word.</li>
+            <li class="exercise-item"><span class="exercise-number">45.</span> Count Occurrences: Count specific char.</li>
+            <li class="exercise-item"><span class="exercise-number">46.</span> Is Anagram: Check if chars match.</li>
+            <li class="exercise-item"><span class="exercise-number">47.</span> ASCII Value: Get code of char at index.</li>
+            <li class="exercise-item"><span class="exercise-number">48.</span> From ASCII: Create char from code.</li>
+            <li class="exercise-item"><span class="exercise-number">49.</span> Pangram Check: Contains every letter a-z.</li>
+            <li class="exercise-item"><span class="exercise-number">50.</span> Sort String: Sort characters alphabetically.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="badge level-3">Advanced</span>
+            <h2>Algorithms & Regex</h2>
+        </div>
+        <p class="focus-text">Focus: Regex, encoding, complexity, and specialized parsing.</p>
+        <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-number">51.</span> Reverse Words: Reverse word order.</li>
+            <li class="exercise-item"><span class="exercise-number">52.</span> Frequency Map: Object of char counts.</li>
+            <li class="exercise-item"><span class="exercise-number">53.</span> First Non-Repeating: Find unique char.</li>
+            <li class="exercise-item"><span class="exercise-number">54.</span> Most Frequent Char: Find max occurrence.</li>
+            <li class="exercise-item"><span class="exercise-number">55.</span> Run Length Encoding: Compress "AAAB" -> "3AB".</li>
+            <li class="exercise-item"><span class="exercise-number">56.</span> Decode RLE: Decompress "3AB" -> "AAAB".</li>
+            <li class="exercise-item"><span class="exercise-number">57.</span> Caesar Cipher: Shift chars by n.</li>
+            <li class="exercise-item"><span class="exercise-number">58.</span> Valid Email Regex: Validate format.</li>
+            <li class="exercise-item"><span class="exercise-number">59.</span> Extract Numbers: Get numbers from text.</li>
+            <li class="exercise-item"><span class="exercise-number">60.</span> Valid Password: Check complexity rules.</li>
+            <li class="exercise-item"><span class="exercise-number">61.</span> Remove HTML Tags: Strip tags.</li>
+            <li class="exercise-item"><span class="exercise-number">62.</span> URL Slugify: Create URL slug.</li>
+            <li class="exercise-item"><span class="exercise-number">63.</span> Random String: Generate alphanumeric.</li>
+            <li class="exercise-item"><span class="exercise-number">64.</span> Rot13: Substitution cipher.</li>
+            <li class="exercise-item"><span class="exercise-number">65.</span> Check Subsequence: Is A inside B in order?</li>
+            <li class="exercise-item"><span class="exercise-number">66.</span> Balanced Parentheses: Check matching ().</li>
+            <li class="exercise-item"><span class="exercise-number">67.</span> Permutations: Generate all arrangements.</li>
+            <li class="exercise-item"><span class="exercise-number">68.</span> Longest Unique Substring: Find length.</li>
+            <li class="exercise-item"><span class="exercise-number">69.</span> Group Anagrams: Group matching words.</li>
+            <li class="exercise-item"><span class="exercise-number">70.</span> Format Money: Add commas and decimals.</li>
+            <li class="exercise-item"><span class="exercise-number">71.</span> Parse Query String: URL params to object.</li>
+            <li class="exercise-item"><span class="exercise-number">72.</span> Hamming Distance: Count diff positions.</li>
+            <li class="exercise-item"><span class="exercise-number">73.</span> Levenshtein Distance: Min edits needed.</li>
+            <li class="exercise-item"><span class="exercise-number">74.</span> Isomorphic Strings: Check char mapping.</li>
+            <li class="exercise-item"><span class="exercise-number">75.</span> String Rotation: Check if rotated version.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="badge level-4">Expert</span>
+            <h2>Optimization & Complex Logic</h2>
+        </div>
+        <p class="focus-text">Focus: Dynamic programming, large datasets, and interview hard problems.</p>
+        <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-number">76.</span> Longest Palindrome Substring: Find max length.</li>
+            <li class="exercise-item"><span class="exercise-number">77.</span> Shortest Palindrome: Add chars to front.</li>
+            <li class="exercise-item"><span class="exercise-number">78.</span> Wildcard Matching: Regex for . and *.</li>
+            <li class="exercise-item"><span class="exercise-number">79.</span> Word Wrap: Wrap text to line length.</li>
+            <li class="exercise-item"><span class="exercise-number">80.</span> Text Justification: Full justify text.</li>
+            <li class="exercise-item"><span class="exercise-number">81.</span> KMP Algorithm: Substring search.</li>
+            <li class="exercise-item"><span class="exercise-number">82.</span> Rabin-Karp: Rolling hash search.</li>
+            <li class="exercise-item"><span class="exercise-number">83.</span> Z-Function: Pattern matching.</li>
+            <li class="exercise-item"><span class="exercise-number">84.</span> Min Window Substring: Find smallest containing.</li>
+            <li class="exercise-item"><span class="exercise-number">85.</span> Distinct Subsequences: Count subsequences.</li>
+            <li class="exercise-item"><span class="exercise-number">86.</span> Scramble String: Recursive scramble check.</li>
+            <li class="exercise-item"><span class="exercise-number">87.</span> Decode Ways: Count decoding options.</li>
+            <li class="exercise-item"><span class="exercise-number">88.</span> Interleaving String: Check weave.</li>
+            <li class="exercise-item"><span class="exercise-number">89.</span> Edit Distance (DP): Min ops to convert.</li>
+            <li class="exercise-item"><span class="exercise-number">90.</span> Palindrome Partitioning: Cut into palindromes.</li>
+            <li class="exercise-item"><span class="exercise-number">91.</span> Longest Common Prefix: Among array.</li>
+            <li class="exercise-item"><span class="exercise-number">92.</span> Multiply Strings: Big number multiplication.</li>
+            <li class="exercise-item"><span class="exercise-number">93.</span> Add Binary: Sum binary strings.</li>
+            <li class="exercise-item"><span class="exercise-number">94.</span> Remove Duplicate Letters: Smallest order.</li>
+            <li class="exercise-item"><span class="exercise-number">95.</span> Valid Number: Validate numeric formats.</li>
+            <li class="exercise-item"><span class="exercise-number">96.</span> Basic Calculator: Eval string math.</li>
+            <li class="exercise-item"><span class="exercise-number">97.</span> Concatenation Substring: Find indices.</li>
+            <li class="exercise-item"><span class="exercise-number">98.</span> Regex Matching: Strict implementation.</li>
+            <li class="exercise-item"><span class="exercise-number">99.</span> Alien Dictionary: Check custom sort.</li>
+            <li class="exercise-item"><span class="exercise-number">100.</span> All Palindrome Partitions: Return all sets.</li>
+        </ul>
+    </div>
+
+    <div class="practice-box">
+        <h3>Example Solution Structure:</h3>
+        <p>// Exercise 26 (Reverse String)</p>
+        <p>function reverseString(str) {</p>
+        <p>&nbsp;&nbsp;return str.split('').reverse().join('');</p>
+        <p>}</p>
+        <p>console.log(reverseString("hello")); // Output: "olleh"</p>
+    </div>
+
+    <footer>
+        <p>Generated for JavaScript String Mastery Practice</p>
+    </footer>
+</div>
+
+</body>
+</html>
+
